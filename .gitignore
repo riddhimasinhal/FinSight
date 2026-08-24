@@ -1,6 +1,35 @@
+# Dependencies
 node_modules/
+
+# Build output
 dist/
+
+# User uploads (runtime files, not source)
 uploads/
+
+# Databases
 *.sqlite
+*.db
+
+# Environment files
 .env
+.env.local
+.env.*.local
+
+# Test coverage reports
+coverage/
+*.lcov
+
+# Eval results (generated, not committed)
 eval_results.json
+
+# OS / editor artefacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/settings.json
+
+# Logs
+*.log
+npm-debug.log*
