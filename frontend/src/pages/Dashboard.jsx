@@ -1,3 +1,50 @@
+/**
+ * Dashboard.jsx — Side Effects with useEffect
+ *
+ * WHAT IS A SIDE EFFECT?
+ *   Any operation that interacts with the outside world or mutates state
+ *   outside the current render: data fetching, subscriptions, timers,
+ *   DOM mutations, logging.
+ *
+ * WHY useEffect?
+ *   React renders are pure functions — they must not cause side effects
+ *   during rendering (would cause loops/inconsistency). useEffect runs
+ *   AFTER the component has painted to the DOM, making it the correct
+ *   place for side effects.
+ *
+ * DEPENDENCY ARRAY RULES:
+ *   useEffect(() => { ... }, [])        — runs once on mount (empty array)
+ *   useEffect(() => { ... }, [id])      — runs on mount + whenever id changes
+ *   useEffect(() => { ... })            — runs after EVERY render (usually a bug)
+ *
+ * PATTERN USED ACROSS ALL PAGES IN THIS APP:
+ *   useEffect(() => {
+ *     const load = async () => {
+ *       setLoading(true)
+ *       try {
+ *         const data = await api.get(...)
+ *         setData(data)
+ *       } catch (err) {
+ *         setError(err.message)
+ *       } finally {
+ *         setLoading(false)
+ *       }
+ *     }
+ *     load()
+ *   }, [])  // empty array = fetch once on mount
+ *
+ * Dashboard specifically uses Promise.all() inside the effect to
+ * parallel-fetch monthly spend AND budget status in a single round trip:
+ *   const [spend, budgets] = await Promise.all([
+ *     api.get('/transactions/monthly-spend'),
+ *     api.get('/budgets/status')
+ *   ])
+ *
+ * CLEANUP (not implemented here — improvement opportunity):
+ *   return () => controller.abort()  // cancel in-flight fetch on unmount
+ *   Prevents 'setState on unmounted component' warnings in React 18.
+ */
+
 // TOPIC: Side effects with useEffect
 // TOPIC: LLM/async data fetching
 // TOPIC: SQL JOINS
