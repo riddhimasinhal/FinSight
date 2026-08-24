@@ -1,3 +1,21 @@
+/**
+ * Documents Routes — File Upload + RAG Retrieval
+ *
+ * POST /api/v1/documents/upload
+ *   - Accepts multipart/form-data via multer
+ *   - Stores file metadata in MongoDB ReceiptSchema
+ *   - Triggers async RAG chunking pipeline (ragService.processDocument)
+ *   - Returns: 201 { documentId, filename, status: 'processing' }
+ *
+ * GET /api/v1/documents
+ *   - Lists uploaded documents for household with processing status
+ *
+ * POST /api/v1/documents/query
+ *   - Semantic search over processed document chunks
+ *   - Body: { query: string }
+ *   - Returns: ranked chunks with similarity scores (ragService.retrieveChunks)
+ */
+
 // TOPIC: File upload handling
 // TOPIC: RAG
 // TOPIC: MongoDB CRUD operations
