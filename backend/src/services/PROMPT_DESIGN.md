@@ -1,8 +1,8 @@
-# Prompt Engineering — FinSight LLM Layer
+# Prompt Engineering â€” FinSight LLM Layer
 
 ## System Prompt Design
 
-The FINANCIAL_HEALTH_SYSTEM_PROMPT in llmService.js follows these prompt engineering principles:
+The `FINANCIAL_HEALTH_SYSTEM_PROMPT` in `llmService.js` follows these prompt engineering principles:
 
 ### 1. Persona definition
 Assigning an expert role ("certified fiduciary personal finance advisor") anchors
@@ -14,42 +14,45 @@ instruments." Constraints embedded in the system prompt are harder to override
 than user-turn instructions.
 
 ### 3. Output format instruction
-"Format your final response as valid JSON matching the requested schema" — telling
-the model the exact output shape reduces post-processing failures and allows a
-JSON.parse() extraction path with a regex safety net.
+"Format your final response as valid JSON matching the requested schema" tells
+the model the exact output shape, reducing post-processing failures and allowing
+a `JSON.parse()` extraction path with a regex safety net.
 
-### 4. Context injection (few-shot style)
-The user turn injects structured contextData as a JSON block:
-`json
+### 4. Context injection
+The user turn injects structured `contextData` as a JSON block:
+
+```json
 {
   "transactions": [...],
   "budgets": [...],
   "ragChunks": [...],
-  "householdSummary": {...}
+  "householdSummary": {}
 }
-`
+```
+
 This gives the model grounded, verifiable data rather than asking it to hallucinate
 numbers, making recommendations more accurate and auditable.
 
 ### 5. Tone instruction
-"encouraging, objective, professional, data-driven" — multi-adjective tone guidance
+"encouraging, objective, professional, data-driven" â€” multi-adjective tone guidance
 steers the model away from alarmist or overly casual language.
 
 ## Structured Output Contract
 
 Every response is expected to match:
-`json
+
+```json
 {
   "title": "string",
   "summary": "string",
   "recommendations": ["string"],
-  "categoryBreakdown": { "category": number },
-  "potentialSavings": number
+  "categoryBreakdown": { "category": 0.00 },
+  "potentialSavings": 0.00
 }
-`
+```
 
-The mockDeterministicInsight() fallback returns the same shape, ensuring
-consuming code (gentService.js, frontend) never needs to branch on whether
+The `mockDeterministicInsight()` fallback returns the same shape, ensuring
+consuming code (agentService.js, frontend) never needs to branch on whether
 the response was live or mocked.
 
 ## Improvement Opportunities
