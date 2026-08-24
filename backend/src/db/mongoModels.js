@@ -1,3 +1,24 @@
+/**
+ * MongoDB Schema Models — FinSight
+ *
+ * Design decisions:
+ *  - NoteSchema: EMBEDDED approach — notes are tightly coupled to a transaction's
+ *    lifecycle. Querying notes always happens in the context of a transaction/user,
+ *    so embedding avoids an extra round-trip. Compound index on {userId, createdAt}
+ *    supports the common 'get all notes for user, newest first' query pattern.
+ *
+ *  - InsightSchema: REFERENCED approach — insights are queried independently
+ *    (history page, agent runs) and can grow large (recommendations array).
+ *    Referencing avoids the 16 MB BSON document limit and allows efficient
+ *    pagination without loading the full parent document.
+ *
+ *  - AgentRunSchema: nested sub-documents for steps[] — step data is always
+ *    read as part of the run, never queried in isolation, making embedding correct.
+ *
+ *  - ReceiptSchema: tracks file upload metadata + RAG processing state.
+ *    ragProcessed flag drives the background chunking pipeline.
+ */
+
 // TOPIC: MongoDB Schema modeling
 // TOPIC: MongoDB Embedding vs referencing
 // TOPIC: MongoDB Indexing
