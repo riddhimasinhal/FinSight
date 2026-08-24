@@ -1,3 +1,26 @@
+/**
+ * App.jsx — Client-Side Routing (React Router v6)
+ *
+ * Route map:
+ *   /                -> Dashboard
+ *   /transactions    -> Transactions
+ *   /budgets         -> BudgetsGoals
+ *   /documents       -> DocumentsRAG
+ *   /agent           -> HealthCheckAgent
+ *   /insights        -> InsightsHistory
+ *   /admin           -> AdminPanel
+ *   *                -> <Navigate to='/' replace /> (catch-all redirect)
+ *
+ * Auth gating:
+ *   When user state is null, renders <Login /> instead of <BrowserRouter>
+ *   This avoids a separate protected-route wrapper while keeping login
+ *   outside the router tree entirely.
+ *
+ * Navigation:
+ *   Navbar uses <NavLink> with isActive callback for active class styling
+ *   Dashboard uses useNavigate() for programmatic redirect after action
+ */
+
 // TOPIC: Client-side routing
 // TOPIC: Responsive layout & styling
 
