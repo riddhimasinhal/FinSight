@@ -1,3 +1,21 @@
+/**
+ * Authentication & Authorization Middleware
+ *
+ * authenticateToken(req, res, next)
+ *   - Verifies JWT from Authorization: Bearer <token> header
+ *   - DEV BYPASS: if no header present, assigns default user (usr_alex) for local dev
+ *   - On success: populates req.user = { userId, email, role }
+ *
+ * requireHouseholdRole(role)
+ *   - RBAC guard — verifies req.user has the required role in the target household
+ *   - Reads householdId from req.params or req.body
+ *   - Returns 403 Forbidden if role check fails
+ *
+ * Usage:
+ *   router.use(authenticateToken)                          // all routes in file
+ *   router.post('/', requireHouseholdRole('owner'), ...)   // owner-only write
+ */
+
 // TOPIC: Password hashing
 // TOPIC: JWT issuance & verification
 // TOPIC: OAuth / 3rd-party login
