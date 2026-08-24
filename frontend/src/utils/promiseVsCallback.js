@@ -1,3 +1,44 @@
+/**
+ * promiseVsCallback.js — Promises vs Callbacks
+ *
+ * CALLBACKS (error-first Node.js style):
+ *   function fetchData(url, callback) {
+ *     // callback(error, data) — caller must handle error at every level
+ *   }
+ *
+ *   Problems:
+ *   - Callback Hell: nested callbacks create a 'pyramid of doom'
+ *   - Inversion of Control: you hand execution control to the called function
+ *   - Error propagation: every callback must manually check and forward errors
+ *   - No composability: chaining multiple async operations gets deeply nested
+ *
+ * PROMISES:
+ *   Represents a value that may be available now, later, or never.
+ *   States: pending -> fulfilled | rejected (state is immutable once settled)
+ *
+ *   Advantages over callbacks:
+ *   - .then() chaining keeps code flat regardless of nesting depth
+ *   - Centralised error handling: one .catch() handles the entire chain
+ *   - Composability: Promise.all(), Promise.race(), Promise.allSettled()
+ *   - Caller retains control of what happens after async completion
+ *
+ * retryPromise(fn, attempts, delay) — real utility demonstrated here:
+ *   Recursively retries a Promise-returning function up to N times with
+ *   a configurable delay. Impossible to implement cleanly with callbacks.
+ *
+ * ASYNC/AWAIT (syntactic sugar over Promises):
+ *   async function load() {
+ *     try { const data = await fetchData(url) }
+ *     catch (err) { handle(err) }
+ *   }
+ *   Same Promise machinery underneath — await pauses the async function
+ *   and resumes when the Promise settles, without blocking the event loop.
+ *
+ * USAGE IN THIS CODEBASE:
+ *   All API calls in frontend/src/utils/api.js use fetch() which returns Promises.
+ *   Every page component uses async/await inside useEffect for data fetching.
+ */
+
 // TOPIC: JS Fundamentals - Promises vs callbacks
 // JS FUNDAMENTALS: PROMISES VS CALLBACKS DEMONSTRATION
 //
