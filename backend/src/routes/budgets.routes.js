@@ -1,3 +1,14 @@
+/**
+ * Budgets Routes
+ *
+ * GET  /api/v1/budgets         — list budgets with category JOIN
+ * POST /api/v1/budgets         — create budget (owner only, Zod validated)
+ * PUT  /api/v1/budgets/:id     — update limit amount
+ * GET  /api/v1/budgets/status  — aggregated spend vs limit per category
+ *   Uses: budgets JOIN categories + getMonthlyCategorySpend() JOIN query
+ *   Returns: [ { category_name, limit, spent, remaining, percentUsed } ]
+ */
+
 // TOPIC: Role-based authorization checks
 // TOPIC: RESTful endpoint design
 // TOPIC: SQL Relational schema design
