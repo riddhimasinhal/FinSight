@@ -1,3 +1,24 @@
+/**
+ * RAG Service — Retrieval-Augmented Generation
+ *
+ * Pipeline:
+ *   1. processDocument(filePath, householdId)
+ *      - Reads file content and splits into overlapping chunks (~500 tokens each)
+ *      - Generates embedding vector for each chunk via embedding model
+ *      - Stores chunks + vectors in document_embeddings table (SQLite/Postgres)
+ *      - Updates ReceiptSchema.ragProcessed = true when complete
+ *
+ *   2. retrieveChunks(query, householdId, topK=5)
+ *      - Embeds the query string
+ *      - Computes cosine similarity against all stored chunk vectors for household
+ *      - Returns top-K chunks sorted by similarity score
+ *      - Chunks are injected into LLM context as ragChunks[] in llmService
+ *
+ * Embedding storage:
+ *      Vectors stored as JSON in document_embeddings.embedding_json (TEXT)
+ *      Compatible with pgvector column type for production Postgres upgrade
+ */
+
 // TOPIC: RAG
 // RAG (Retrieval-Augmented Generation) Indexer and Retriever
 
