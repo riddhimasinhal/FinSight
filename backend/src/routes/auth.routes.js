@@ -1,3 +1,20 @@
+/**
+ * Auth Routes — RESTful endpoint design
+ *
+ * POST /api/v1/auth/register
+ *   Body: { email, password, name }
+ *   Validates with Zod schema before DB write
+ *   Returns: 201 { token, user }
+ *
+ * POST /api/v1/auth/login
+ *   Body: { email, password }
+ *   Bcrypt password comparison
+ *   Returns: 200 { token, user } or 401 Unauthorized
+ *
+ * All inputs validated with Zod — invalid payloads get 400 with field-level errors
+ * Passwords hashed with bcryptjs (saltRounds=12) before storage
+ */
+
 // TOPIC: Password hashing
 // TOPIC: JWT issuance & verification
 // TOPIC: OAuth / 3rd-party login
