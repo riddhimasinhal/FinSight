@@ -1,3 +1,29 @@
+/**
+ * LLM Service — Anthropic Claude API Integration
+ *
+ * Architecture:
+ *   - Uses @anthropic-ai/sdk, initialised only when ANTHROPIC_API_KEY is set
+ *   - Graceful offline fallback: mockDeterministicInsight() returns a realistic
+ *     hardcoded payload so the app runs fully without an API key
+ *
+ * Key functions:
+ *
+ *  generateStructuredInsight(contextData)
+ *    - Calls claude-3-5-sonnet-20240620 via anthropicClient.messages.create()
+ *    - Captures response.usage for token tracking
+ *    - Parses JSON from model response with regex fallback
+ *    - Returns structured object: { title, summary, recommendations[], categoryBreakdown, potentialSavings }
+ *
+ *  streamInsightResponse(contextData, res)
+ *    - Streams response tokens to the HTTP client via Server-Sent Events (SSE)
+ *    - Uses res.write() with 'data: ...\n\n' SSE framing
+ *    - Simulates streaming with word-split + setTimeout when in mock mode
+ *
+ *  mockDeterministicInsight()
+ *    - Returns a fixed JSON payload matching the structured output schema
+ *    - Used when ANTHROPIC_API_KEY is absent or API call fails
+ */
+
 // TOPIC: LLM API integration
 // TOPIC: Prompt engineering
 // TOPIC: Structured outputs
