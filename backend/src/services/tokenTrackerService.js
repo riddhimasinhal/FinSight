@@ -1,3 +1,22 @@
+/**
+ * Token Tracker Service — LLM Usage Monitoring
+ *
+ * Tracks token consumption per API call to the Anthropic Claude API.
+ *
+ * recordUsage(userId, householdId, usage)
+ *   - usage: { input_tokens, output_tokens } from response.usage
+ *   - Persists to in-memory store (upgradeable to DB table)
+ *   - Computes estimated cost based on claude-3-5-sonnet pricing
+ *
+ * getUsageSummary(householdId)
+ *   - Returns total input/output tokens and estimated USD cost
+ *   - Exposed via GET /api/v1/admin/token-usage
+ *
+ * Token pricing (approximate, claude-3-5-sonnet-20240620):
+ *   Input:  \.00 per 1M tokens
+ *   Output: \.00 per 1M tokens
+ */
+
 // TOPIC: Token & cost monitoring
 // Token usage and estimated cost monitoring service
 
