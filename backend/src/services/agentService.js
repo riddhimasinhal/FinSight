@@ -1,3 +1,31 @@
+/**
+ * Agent Service — Multi-step Financial Health Agent
+ *
+ * Implements an agentic loop with tool calls:
+ *
+ *  Tools available to the agent:
+ *    getTransactions(householdId, months)
+ *      - Fetches transactions via SQL JOIN query
+ *      - Returns categorised spend data
+ *
+ *    getBudgetStatus(householdId)
+ *      - Fetches budget limits + actual spend via getMonthlyCategorySpend()
+ *      - Returns { category, limit, spent, remaining } per budget
+ *
+ *    getGoals(householdId)
+ *      - Returns savings goals with progress percentages
+ *
+ *    retrieveDocumentContext(query, householdId)
+ *      - Calls ragService.retrieveChunks() for relevant document snippets
+ *
+ *  Agent loop:
+ *    Step 1: gather context (parallel tool calls)
+ *    Step 2: call generateStructuredInsight() with all context
+ *    Step 3: post-process recommendations, compute potentialSavings
+ *    Step 4: persist AgentRunSchema to MongoDB with steps[] log
+ *    Step 5: return structuredReport to route handler
+ */
+
 // TOPIC: Multi-step agent
 // TOPIC: Function calling / tool use
 // Multi-step Financial Health Check Agent Pipeline
