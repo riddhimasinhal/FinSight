@@ -1,3 +1,17 @@
+/**
+ * Express Application — Middleware Stack
+ *
+ * Middleware registration order (matters for Express):
+ *   1. cors()                  — cross-origin headers (must be first)
+ *   2. express.json()          — parse JSON request bodies
+ *   3. express.urlencoded()    — parse form-encoded bodies
+ *   4. sanitizeInputMiddleware — strip/escape dangerous chars from all string fields
+ *   5. Router-level: authenticateToken — per-router JWT verification
+ *   6. Router-level: requireHouseholdRole — RBAC on write routes
+ *   7. Route-level: aiRateLimiter / writeRateLimiter — abuse prevention
+ *   8. errorHandler            — central async error sink (must be last)
+ */
+
 // TOPIC: Environment variables & secrets management
 // TOPIC: Middleware
 // TOPIC: RESTful endpoint design
