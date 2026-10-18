@@ -1,3 +1,18 @@
+/**
+ * Database Client — SQL JOIN Query Layer
+ *
+ * Key queries and their JOIN patterns:
+ *
+ *  getMonthlyCategorySpend():
+ *    transactions JOIN categories JOIN users
+ *    Groups by month+category, aggregates SUM(amount) and COUNT(*)
+ *    Uses dialect-aware date formatting (PostgreSQL: TO_CHAR, SQLite: strftime)
+ *
+ *  Used by: agentService (tool calls), budgets routes (/status), dashboard
+ *
+ * All queries use parameterised placeholders (\/?) to prevent SQL injection.
+ */
+
 // TOPIC: RESTful endpoint design
 // TOPIC: SQL Relational schema design
 // TOPIC: SQL JOINS
