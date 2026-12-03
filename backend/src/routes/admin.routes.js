@@ -1,3 +1,17 @@
+/**
+ * Admin Routes — System administration with role guard
+ *
+ * All routes require: authenticateToken + requireHouseholdRole('owner')
+ *
+ * GET  /api/v1/admin/users           — list all users (admin only)
+ * GET  /api/v1/admin/token-usage      — LLM token consumption stats
+ * GET  /api/v1/admin/system-health    — DB connectivity + service status
+ * POST /api/v1/admin/reset-demo       — reset demo data (owner only)
+ *
+ * Token usage data sourced from tokenTrackerService
+ * System health checks both SQLite and MongoDB connectivity
+ */
+
 // TOPIC: Token & cost monitoring
 // TOPIC: RESTful endpoint design
 
