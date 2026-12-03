@@ -1,3 +1,17 @@
+/**
+ * Goals Routes — Savings Goals CRUD
+ *
+ * GET  /api/v1/goals          — list goals for household
+ * POST /api/v1/goals          — create goal { name, targetAmount, deadline }
+ * PUT  /api/v1/goals/:id      — update currentAmount or target
+ * DELETE /api/v1/goals/:id   — remove goal
+ *
+ * Progress calculation:
+ *   percentComplete = (currentAmount / targetAmount) * 100
+ *   daysRemaining   = Math.ceil((deadline - now) / 86400000)
+ *   onTrack         = projectedSavings >= targetAmount by deadline
+ */
+
 // TOPIC: RESTful endpoint design
 // TOPIC: SQL Relational schema design
 
