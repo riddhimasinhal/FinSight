@@ -1,3 +1,19 @@
+/**
+ * Database Seed Script
+ *
+ * Insertion order respects FK constraints:
+ *   1. categories  (no FKs)
+ *   2. users       (no FKs)
+ *   3. households  (FK -> users.created_by)
+ *   4. household_members (FK -> households, users)
+ *   5. categories already inserted
+ *   6. budgets     (FK -> households, categories)
+ *   7. goals       (FK -> households)
+ *   8. transactions (FK -> households, users, categories)
+ *
+ * Run: node src/db/seed.js
+ */
+
 // TOPIC: SQL Relational schema design
 // TOPIC: Password hashing
 
