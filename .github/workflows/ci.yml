@@ -1,3 +1,4 @@
+# CI pipeline — runs on every push and PR to main
 name: CI
 
 on:
