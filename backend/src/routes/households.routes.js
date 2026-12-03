@@ -1,3 +1,20 @@
+/**
+ * Households Routes — Multi-user household management
+ *
+ * GET  /api/v1/households               — list households for current user
+ *   JOIN: households JOIN household_members WHERE user_id = req.user.userId
+ *
+ * POST /api/v1/households               — create household (creator becomes owner)
+ *
+ * GET  /api/v1/households/:id/members   — list members with roles
+ *   JOIN: household_members JOIN users
+ *
+ * POST /api/v1/households/:id/members   — invite member (owner only)
+ *   Assigns 'member' role by default; only owner can invite
+ *
+ * DELETE /api/v1/households/:id/members/:userId — remove member (owner only)
+ */
+
 // TOPIC: Role-based authorization checks
 // TOPIC: RESTful endpoint design
 
