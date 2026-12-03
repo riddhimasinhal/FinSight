@@ -76,3 +76,8 @@ CREATE TABLE IF NOT EXISTS document_embeddings (
   embedding_json TEXT NOT NULL, -- Stored as JSON array or pgvector
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- Performance indexes on frequently queried timestamp columns
+CREATE INDEX IF NOT EXISTS idx_transactions_created_at ON transactions(created_at);
+CREATE INDEX IF NOT EXISTS idx_goals_created_at ON goals(created_at);
+CREATE INDEX IF NOT EXISTS idx_budgets_household ON budgets(household_id);
