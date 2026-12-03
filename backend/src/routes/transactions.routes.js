@@ -1,3 +1,23 @@
+/**
+ * Transactions Routes — RESTful CRUD + nested notes sub-resource
+ *
+ * GET    /api/v1/transactions          — list with JOIN (categories, users), pagination
+ * POST   /api/v1/transactions          — create with Zod validation
+ * PUT    /api/v1/transactions/:id      — update amount/category/notes
+ * DELETE /api/v1/transactions/:id      — soft or hard delete
+ *
+ * Notes sub-resource (MongoDB):
+ * GET    /api/v1/transactions/:id/notes — list notes for a transaction
+ * POST   /api/v1/transactions/:id/notes — add note (stored in MongoDB NoteSchema)
+ *
+ * SQL JOINs used:
+ *   SELECT t.*, c.name AS category_name, c.icon AS category_icon,
+ *          u.name AS user_name, u.email AS user_email
+ *   FROM transactions t
+ *   JOIN categories c ON t.category_id = c.id
+ *   JOIN users u ON t.user_id = u.id
+ */
+
 // TOPIC: SQL JOINS
 // TOPIC: MongoDB CRUD operations
 // TOPIC: MongoDB Embedding vs referencing
